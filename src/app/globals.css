@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Inter Variable", Arial, sans-serif;
+  --font-heading: "Manrope Variable", Arial, sans-serif;
+}
+
+@theme {
+  --color-canvas: #f8f6f0;
+  --color-surface: #fff;
+  --color-ink: #292b27;
+  --color-muted: #77766f;
+  --color-forest: #526b55;
+  --color-deep: #283b2e;
+  --color-accent: #d97757;
+  --color-rust: #a64c32;
+  --color-line: #e9e2d5;
+}
+
+@layer base {
+  body { @apply bg-canvas text-ink antialiased; }
+  h1, h2, h3, h4 { @apply font-heading; }
+  :focus-visible { @apply outline-2 outline-offset-4 outline-forest; }
+  button:not(:disabled), select:not(:disabled) { @apply cursor-pointer; }
+  ::selection { @apply bg-accent/25 text-ink; }
+}
